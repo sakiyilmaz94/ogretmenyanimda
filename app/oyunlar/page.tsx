@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 
 export const metadata = {
   title: "Ücretsiz Eğitim Oyunları — Öğretmen Yanımda",
-  description: "İlkokul öğrencileri için ücretsiz çarpım tablosu, okuma ve harf-ses oyunları.",
+  description: "İlkokul öğrencileri için ücretsiz çarpım tablosu, saat okuma ve okuma oyunları.",
 };
 
 const GAMES = [
@@ -29,6 +29,13 @@ const GAMES = [
     title: "Hız Okuma Antrenmanı",
     desc: "Kelimeler ekrandan tek tek akar, göz tek bakışta okumaya alışır. Hazır hikâyeler ve göz taraması alıştırması içerir.",
     tag: "Okuma Hızı",
+  },
+  {
+    href: "/oyunlar/saat-ustasi.html",
+    emoji: "🕒",
+    title: "Saat Ustası",
+    desc: "Akrep ve yelkovanı çevirerek saati öğren, oku ve kur. Tam, buçuk, çeyrek ve dakikalar; puan ve rozet toplanır.",
+    tag: "Matematik",
   },
 
 ];

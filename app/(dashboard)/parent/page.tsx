@@ -185,7 +185,7 @@ export default async function ParentDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { label: "Ücretsiz Kaynaklar", desc: "Sınıfa göre çalışma kağıtları ve fasiküller", href: "/kaynaklar", icon: "resources" as NavIconName },
-            { label: "Eğitim Oyunları", desc: "Çarpım tablosu, okuma ve hız okuma oyunları", href: "/oyunlar", icon: "lessons" as NavIconName },
+            { label: "Eğitim Oyunları", desc: "Çarpım tablosu, saat okuma ve okuma oyunları", href: "/oyunlar", icon: "lessons" as NavIconName },
           ].map((a) => (
             <Link key={a.href} href={a.href}
               className="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-5 soft-card flex items-center gap-3 hover:border-primary/40 transition">
