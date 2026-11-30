@@ -2,12 +2,11 @@
    saat-ustasi.html'deki ortak parçaları (oku, clockSVG, H, S, app ...) kullanır. */
 
 /* ---------- ses ---------- */
-// Öğretmenin kendi kayıtları geldikçe buraya eklenir: { 'cümle (sondaki noktalama olmadan)': 'ses/dosya.mp3' }
-// Cümle listesi: docs/saat-ustasi-ses-metinleri.md. Bir konuşmanın TÜM cümleleri kayıtlıysa kayıt çalar, yoksa cihaz sesi okur.
-const SES_KAYIT = {};
+// Öğretmenin kayıtları saat-sesler.js'de. Bir konuşmanın TÜM cümleleri kayıtlıysa kayıt çalar, yoksa cihaz sesi okur.
 const cumleler = t => (t.match(/(?:\d\.\d|[^.!?:])+/g) || []).map(x => x.trim()).filter(Boolean);
 const TTS = window.speechSynthesis;
 let calan = null;
+const oynatici = new Audio(); // tek oynatıcı: iPhone'da dokunuşla bir kez açılınca sonraki çalışlar da izinli
 const trSes = () => (TTS ? TTS.getVoices().find(v => /^tr([-_]|$)/i.test(v.lang)) : null);
 // Ses listesi boş gelirse (bazı telefonlar) yine de tr-TR ile denenir; liste dolu ve Türkçe yoksa okunmaz.
 const sesYok = () => !TTS || (TTS.getVoices().length > 0 && !trSes());
@@ -15,7 +14,7 @@ if (TTS) TTS.onvoiceschanged = () => { const u = document.getElementById('sesuya
 
 function sus() {
   if (TTS) TTS.cancel();
-  if (calan) { calan.pause(); calan = null; }
+  if (calan) { calan = null; oynatici.onended = oynatici.onerror = null; oynatici.pause(); }
 }
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 
@@ -27,11 +26,11 @@ function speak(metin) {
   const parca = cumleler(metin);
   if (parca.length && parca.every(c => SES_KAYIT[c])) {
     return new Promise(res => {
-      const a = calan = new Audio(SES_KAYIT[parca[0]]); // tek oynatıcı: sus() durdurabilsin
-      let i = 0;
-      a.onended = () => { if (++i < parca.length && calan === a) { a.src = SES_KAYIT[parca[i]]; a.play().catch(res); } else res(); };
-      a.onerror = res;
-      a.play().catch(res);
+      const no = calan = {}; let i = 0;
+      const cal = () => { oynatici.src = SES_KAYIT[parca[i]]; oynatici.play().catch(res); };
+      oynatici.onended = () => { if (calan === no && ++i < parca.length) cal(); else res(); };
+      oynatici.onerror = res;
+      cal();
     });
   }
   if (sesYok()) return bekle(sure);
@@ -336,7 +335,7 @@ function dersSorusu() {
     <div class="explain say">${soru}</div>
     <div class="clockwrap">${kadran}</div>
     <div class="opts">${secenekler.map(s => `<button class="opt" data-a="dsik" data-v="${s}">${s}</button>`).join('')}</div>
-    <div class="row">${dinleBtn(soru, 'Soruyu dinle')}<button class="dinle" data-a="sikoku">🔊 Seçenekleri dinle</button></div>
+    <div class="row">${dinleBtn(soru, 'Soruyu dinle')}${D.d.dijital ? '' : '<button class="dinle" data-a="sikoku">🔊 Seçenekleri dinle</button>'}</div>
     <div class="fb" id="fb" aria-live="polite"></div><div id="after"></div>`;
   window.scrollTo(0, 0);
   speak(soru);
@@ -353,7 +352,7 @@ function dersSik(b) {
     if (!D.deneme) D.dogru++;
     sYes(); b.classList.add('right');
     const t = `Doğru! ${D.dogruSik}.`;
-    fb.textContent = t; speak(t); bitir();
+    fb.textContent = t; speak(D.d.dijital ? 'Doğru!' : t); bitir();
     return;
   }
   D.deneme++; sNo(); b.classList.add('wrong'); b.disabled = true;
@@ -364,7 +363,7 @@ function dersSik(b) {
     t = verilen ? teshis({ h: q.h, m: q.m }, verilen, false) : acikla(q.h, q.m);
   }
   if (D.deneme >= 2 && !q.kol) { t = `Doğrusu: ${D.dogruSik}. ${acikla(q.h, q.m)}`; bitir(); }
-  fb.textContent = t; speak(t);
+  fb.textContent = t; speak(D.d.dijital && !q.kol ? t.replace(/^Doğrusu: [\d.]+\./, '') : t);
 }
 function dersDevam() {
   if (!D.soruda) {
