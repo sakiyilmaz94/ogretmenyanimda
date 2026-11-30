@@ -54,7 +54,17 @@ button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .mode{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:3px solid var(--line);border-bottom-width:8px;border-radius:24px;padding:16px;transition:transform .12s}
 .mode:hover{transform:translateY(-3px)}
-.mode:nth-child(1){border-color:var(--teal)}.mode:nth-child(2){border-color:var(--blue)}.mode:nth-child(3){border-color:var(--orange)}.mode:nth-child(4){border-color:var(--muted)}
+.mode:nth-child(1){border-color:var(--teal)}.mode:nth-child(2){border-color:var(--blue)}.mode:nth-child(3){border-color:var(--orange)}.mode:nth-child(4){border-color:var(--muted)}.mode:nth-child(5){border-color:var(--teal)}
+.dinle{border:3px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 16px;font-weight:700}
+.say{font-size:1.15rem;font-weight:700;text-align:center;min-height:4.4rem;display:flex;align-items:center;justify-content:center}
+.lessons{display:flex;flex-direction:column;gap:10px}
+.lesson{display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:3px solid var(--teal);border-bottom-width:7px;border-radius:20px;padding:12px 16px}
+.lesson i{font-style:normal;font-size:2rem}.lesson span{display:flex;flex-direction:column}.lesson small{color:var(--muted)}
+.lesson:disabled{border-color:var(--line);opacity:.55;cursor:default}
+.clock.tap{cursor:pointer;touch-action:manipulation}
+.dijbig{align-self:center;font-family:var(--f-display);font-weight:800;font-size:2.8rem;background:var(--ink);color:var(--surface);border-radius:16px;padding:2px 22px;font-variant-numeric:tabular-nums}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;width:100%}
+.timeline div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem}.timeline svg{width:90px}
 .mode h3{font-size:1.4rem}
 .mode p{font-size:.92rem;color:var(--muted)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -145,14 +155,15 @@ function acikla(h,m){
 /* ---------- konular, kayıt ---------- */
 const KONU={tam:['Tam',[0]],buc:['Buçuk',[30]],cg:['Çeyrek geçiyor',[15]],cv:['Çeyrek var',[45]],bes:['Dakikalar (5, 10, 20, 25)',[5,10,20,25,35,40,50,55]]};
 const MODES={
-  learn:['Öğren','Akrep ve yelkovanı çevir, saatin kaç olduğu altında yazsın.'],
+  ders:['Dersler 🔊','Saati sesli anlatımla adım adım öğren.'],
+  gunum:['Günüm','Uyanma, okul, uyku: bir gününü saate yerleştir.'],
   read:['Saati Oku','Kadrana bak, doğru cümleyi seç.'],
   set:['Saati Kur','Söylenen saati akrep ve yelkovanla göster.'],
   mix:['Karışık Yarış','Okuma ve kurma soruları karışık gelir.']
 };
-const BADGES=[['ilk','🎈','İlk tur'],['seri5','🔥','5 doğru üst üste'],['tam','👑','Hatasız tur'],['kurucu','🛠️','10 saat kur'],['p500','⏰','500 puan'],['p1500','🏆','1500 puan: Saat Ustası']];
+const BADGES=[['ilk','🎈','İlk tur'],['seri5','🔥','5 doğru üst üste'],['tam','👑','Hatasız tur'],['kurucu','🛠️','10 saat kur'],['p500','⏰','500 puan'],['p1500','🏆','1500 puan: Saat Ustası'],['mezun','🎓','Tüm dersler'],['gunum','🌞','Günümü anlattım']];
 const KEY='saatustasi.v1';
-let S={konu:['tam','buc','cg','cv'],total:0,best:0,sets:0,badges:[],sound:true};
+let S={konu:['tam','buc','cg','cv'],total:0,best:0,sets:0,badges:[],sound:true,voice:true,ders:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const award=id=>{if(!S.badges.includes(id)){S.badges.push(id);return true}return false};
@@ -184,8 +195,9 @@ function clockSVG(h,m,o={}){
   for(let i=1;i<=12;i++){const[x,y]=pt(i*30,84);s+=`<text x="${x}" y="${y+6.5}" text-anchor="middle" style="font-size:19px">${i}</text>`}
   if(o.mins)for(let i=1;i<=12;i++){const[x,y]=pt(i*30,65);s+=`<text class="min-n" x="${x}" y="${y+3}" text-anchor="middle">${(i*5)%60}</text>`}
   const ha=hAng(h,m),[hx,hy]=pt(ha,50),[mx,my]=pt(m*6,90);
-  s+=`<line x1="120" y1="120" x2="${hx}" y2="${hy}" stroke="var(--blue)" stroke-width="10" stroke-linecap="round"/>
-      <line x1="120" y1="120" x2="${mx}" y2="${my}" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/>`;
+  if(o.hi)s+=`<line x1="120" y1="120" x2="${o.hi==='h'?hx:mx}" y2="${o.hi==='h'?hy:my}" stroke="var(--teal)" stroke-width="24" stroke-linecap="round" opacity=".45"/>`;
+  if(o.only!=='m')s+=`<line x1="120" y1="120" x2="${hx}" y2="${hy}" stroke="var(--blue)" stroke-width="10" stroke-linecap="round"/>`;
+  if(o.only!=='h')s+=`<line x1="120" y1="120" x2="${mx}" y2="${my}" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/>`;
   if(o.knobs)s+=`<circle cx="${hx}" cy="${hy}" r="10" fill="var(--blue)" stroke="var(--face)" stroke-width="3"/><circle cx="${mx}" cy="${my}" r="10" fill="var(--orange)" stroke="var(--face)" stroke-width="3"/>`;
   s+=`<circle cx="120" cy="120" r="7" fill="var(--ink)"/>`;
   return s;
@@ -197,32 +209,39 @@ const NUDGE=`<div class="nudge"><div><button data-a="nh" data-d="-1" aria-label=
 
 /* ---------- elle çevirme ---------- */
 let H={h:12,m:0}, drag=null, onTurn=null, clockOpts={};
+const kilitli=()=>!!((G&&G.locked)||(D&&D.kilit)||(Y&&Y.kilit));
 function redraw(){const c=document.getElementById('clock');if(c)c.innerHTML=clockSVG(H.h,H.m,clockOpts)}
 function pointer(e){
   const c=document.getElementById('clock'),r=c.getBoundingClientRect();
   return [(e.clientX-r.left)/r.width*240,(e.clientY-r.top)/r.height*240];
 }
+/* yelkovan 12'den geçince akrep de bir saat ilerler ya da geriler (gerçek saat gibi) */
+function setMinute(m){
+  const fark=((m-H.m+90)%60)-30, yeni=H.m+fark;
+  if(yeni>=60)H.h=H.h%12+1;else if(yeni<0)H.h=(H.h+10)%12+1;
+  H.m=m;
+}
 function move(e){
   const[x,y]=pointer(e);const deg=(Math.atan2(x-120,120-y)*180/Math.PI+360)%360;
-  if(drag==='m')H.m=(Math.round(deg/30)*5)%60;
+  if(drag==='m')setMinute((Math.round(deg/30)*5)%60);
   else H.h=((Math.round((deg-H.m*.5)/30)%12)+12)%12||12;
   redraw();onTurn&&onTurn();
 }
 document.addEventListener('pointerdown',e=>{
-  const c=e.target.closest&&e.target.closest('.clock.set');if(!c||(G&&G.locked))return;
+  const c=e.target.closest&&e.target.closest('.clock.set');if(!c||kilitli())return;
   const[x,y]=pointer(e),dist=p=>Math.hypot(x-p[0],y-p[1]);
   drag=dist(pt(hAng(H.h,H.m),50))<dist(pt(H.m*6,90))?'h':'m';
   c.setPointerCapture&&c.setPointerCapture(e.pointerId);move(e);
 });
 document.addEventListener('pointermove',e=>{if(drag&&document.getElementById('clock'))move(e)});
-['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{drag=null}));
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(drag){drag=null;if(onTurn&&S.voice&&!G&&!D)speak(oku(H.h,H.m))}}));
 
 /* ---------- ana ekran ---------- */
 let G=null, timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
 function home(){
-  clearT();G=null;onTurn=null;
+  clearT();sus();akimNo++;G=null;D=null;Y=null;onTurn=null;
   app.innerHTML=`
   <header class="hero"><div><div class="brand">Öğretmen Yanımda</div><h1>Saat Ustası</h1><p class="note">Oku, kur, puan topla.</p></div>
     <svg viewBox="0 0 240 240" aria-hidden="true">${clockSVG(10,10,{})}</svg></header>
@@ -236,17 +255,17 @@ function home(){
   <section><h2>Oyununu seç</h2>
     <div class="modes">${Object.entries(MODES).map(([k,v])=>`<button class="mode" data-a="mode" data-m="${k}"><h3>${v[0]}</h3><p>${v[1]}</p></button>`).join('')}</div></section>
   <section><h2>Rozetler</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges.includes(b[0])?'on':''}"><i>${b[1]}</i>${b[2]}</div>`).join('')}</div></section>
-  <div class="row"><button class="btn alt" data-a="sound" aria-pressed="${S.sound}">Ses efektleri: ${S.sound?'açık':'kapalı'}</button></div>
+  <div class="row"><button class="btn alt" data-a="voice" aria-pressed="${S.voice}">Sesli anlatım: ${S.voice?'açık':'kapalı'}</button><button class="btn alt" data-a="sound" aria-pressed="${S.sound}">Ses efektleri: ${S.sound?'açık':'kapalı'}</button></div>
   <button class="link" data-a="reset">Puanları ve rozetleri sıfırla</button>`;
 }
 
 /* ---------- öğren ---------- */
 let L={halves:true,mins:true};
 function learn(){
-  clearT();G=null;
+  clearT();sus();akimNo++;G=null;D=null;
   clockOpts={knobs:true,halves:L.halves,mins:L.mins};
   app.innerHTML=`
-  <div class="top"><button class="back" data-a="home">← Çık</button><span class="sp"></span></div>
+  <div class="top"><button class="back" data-a="dersler">← Dersler</button><span class="sp"></span><button class="dinle" data-a="oku">🔊 Saati oku</button></div>
   <div class="q">Kolları çevir, saati keşfet</div>
   <div class="clockwrap">${clockEl(H.h,H.m,clockOpts)}${LEGEND}</div>
   <div class="caption" id="cap" aria-live="polite"></div>
@@ -280,13 +299,14 @@ function start(mode){
   G={mode,qs,i:0,score:0,streak:0,right:0,tries:0,hint:false,locked:false,wrong:[]};
   question();
 }
+const soruSesi=q=>q.type==='read'?'Saat kaç?':`Göster: ${oku(q.h,q.m)}.`;
 function question(){
   const q=G.qs[G.i];G.tries=0;G.hint=false;G.locked=false;drag=null;
   const read=q.type==='read';
   let body;
   if(read){
     clockOpts={};onTurn=null;
-    const opts=shuffle([oku(q.h,q.m),...distractors(q.h,q.m)]);
+    const opts=shuffle([oku(q.h,q.m),...distractors(q.h,q.m)]);G.siklar=opts;
     body=`<div class="q">Saat kaç?</div>
     <div class="clockwrap" id="wrap">${clockEl(q.h,q.m,clockOpts)}</div>
     <div class="caption" id="cap" aria-live="polite"></div>
@@ -305,10 +325,11 @@ function question(){
   <div class="prog"><i style="width:${G.i/N*100}%"></i></div>
   <div class="note" style="text-align:center">Soru ${G.i+1} / ${N}</div>
   ${body}
+  <div class="row">${dinleBtn(soruSesi(q),'Soruyu dinle')}${read?'<button class="dinle" data-a="sikoku">🔊 Seçenekleri dinle</button>':''}</div>
   <div class="fb" id="fb" aria-live="polite"></div>
   <div id="after"></div>
   <div class="row"><button class="btn alt" data-a="hint" id="hint">İpucu (puan yarıya iner)</button></div>`;
-  hud();
+  hud();speak(soruSesi(q));
 }
 function hud(){const s=document.getElementById('streak');s.hidden=G.streak<2;s.textContent=`🔥 ${G.streak} seri`;s.classList.toggle('fire',G.streak>=2);document.getElementById('score').textContent=G.score}
 function hint(){
@@ -320,7 +341,7 @@ function hint(){
     :'Önce yelkovanı dakikaya götür, sonra akrebi saate yerleştir. "Var" diyorsa akrep o sayıya henüz gelmemiştir.'}</div>`;
   document.getElementById('hint').disabled=true;
 }
-function answer(ok){
+function answer(ok,verilen){
   const q=G.qs[G.i],fb=document.getElementById('fb');
   if(ok){
     let pts=G.tries?5:10;if(G.hint)pts=Math.ceil(pts/2);
@@ -330,14 +351,17 @@ function answer(ok){
     if(G.streak>=5)award('seri5');
     if(G.streak&&G.streak%5===0)confetti(50);
     fb.textContent=rnd(['Süper!','Harikasın!','Tam isabet!','Aferin!','Bildin!']);
+    speak(`${fb.textContent} ${oku(q.h,q.m)}.`);
     const p=document.createElement('div');p.className='pop';p.textContent=`+${pts}`;document.getElementById('wrap').appendChild(p);
     finishQ();
   }else{
     G.tries++;G.streak=0;sNo();
     if(!G.wrong.includes(oku(q.h,q.m)))G.wrong.push(oku(q.h,q.m));
-    if(G.tries<2){fb.textContent='Olmadı. Bir hakkın daha var.'}
+    const neden=verilen?teshis(q,verilen,q.type==='set'):'';
+    if(G.tries<2){fb.textContent=`${neden} Bir hakkın daha var.`;speak(fb.textContent)}
     else{
       fb.textContent='Doğrusu bu. Birlikte bakalım.';
+      speak(`Doğrusu: ${oku(q.h,q.m)}. ${acikla(q.h,q.m)}`);
       if(q.type==='set'){H={h:q.h,m:q.m};redraw()}
       finishQ();
     }
@@ -353,6 +377,7 @@ function finishQ(){
   document.getElementById('next').focus({preventScroll:true});
 }
 function end(){
+  sus();
   const stars=G.right>=9?3:G.right>=6?2:G.right>=3?1:0, before=S.badges.length;
   S.total+=G.score;const record=G.score>S.best;if(record)S.best=G.score;
   award('ilk');if(G.right===N)award('tam');if(S.total>=500)award('p500');if(S.total>=1500)award('p1500');save();
@@ -377,19 +402,21 @@ app.addEventListener('click',e=>{
   if(a!=='reset')resetArm=false;
   if(a==='home')home();
   else if(a==='konu'){const i=S.konu.indexOf(d.k);if(i<0)S.konu.push(d.k);else if(S.konu.length>1)S.konu.splice(i,1);save();b.setAttribute('aria-pressed',S.konu.includes(d.k))}
-  else if(a==='mode'){if(d.m==='learn'){H={h:3,m:0};learn()}else start(d.m)}
+  else if(a==='mode'){if(d.m==='ders')derslerEkrani();else if(d.m==='gunum')gunBaslat();else start(d.m)}
+  else if(a==='voice'){S.voice=!S.voice;save();if(!S.voice)sus();b.textContent='Sesli anlatım: '+(S.voice?'açık':'kapalı');b.setAttribute('aria-pressed',S.voice)}
+  else if(a==='oku')speak(`${oku(H.h,H.m)}. ${acikla(H.h,H.m)}`);
   else if(a==='sound'){S.sound=!S.sound;save();b.textContent='Ses efektleri: '+(S.sound?'açık':'kapalı');b.setAttribute('aria-pressed',S.sound)}
-  else if(a==='nh'){if(G&&G.locked)return;H.h=((H.h-1+(+d.d)+12)%12)+1;redraw();onTurn&&onTurn()}
-  else if(a==='nm'){if(G&&G.locked)return;H.m=(H.m+(+d.d)+60)%60;redraw();onTurn&&onTurn()}
-  else if(a==='ex'){H={h:1+Math.floor(Math.random()*12),m:rnd(KONU[d.k][1])};redraw();onTurn()}
+  else if(a==='nh'){if(kilitli())return;H.h=((H.h-1+(+d.d)+12)%12)+1;redraw();onTurn&&onTurn()}
+  else if(a==='nm'){if(kilitli())return;setMinute((H.m+(+d.d)+60)%60);redraw();onTurn&&onTurn()}
+  else if(a==='ex'){H={h:1+Math.floor(Math.random()*12),m:rnd(KONU[d.k][1])};redraw();onTurn();speak(oku(H.h,H.m))}
   else if(a==='tg'){L[d.k]=!L[d.k];learn()}
-  else if(a==='opt'){if(G.locked)return;const q=G.qs[G.i],ok=d.v===oku(q.h,q.m);if(!ok){b.classList.add('wrong');b.disabled=true}answer(ok)}
-  else if(a==='check'){if(G.locked)return;const q=G.qs[G.i];answer(H.h===q.h&&H.m===q.m)}
+  else if(a==='opt'){if(G.locked)return;const q=G.qs[G.i],ok=d.v===oku(q.h,q.m);if(!ok){b.classList.add('wrong');b.disabled=true}answer(ok,cozumle(d.v))}
+  else if(a==='check'){if(G.locked)return;const q=G.qs[G.i];answer(H.h===q.h&&H.m===q.m,{h:H.h,m:H.m})}
   else if(a==='hint')hint();
   else if(a==='next'){G.i++;G.i>=N?end():question();window.scrollTo(0,0)}
-  else if(a==='reset'){if(!resetArm){resetArm=true;b.textContent='Silmek için bir daha dokun'}else{S.total=0;S.best=0;S.sets=0;S.badges=[];save();resetArm=false;home()}}
+  else if(a==='reset'){if(!resetArm){resetArm=true;b.textContent='Silmek için bir daha dokun'}else{S.total=0;S.best=0;S.sets=0;S.badges=[];S.ders={};save();resetArm=false;home()}}
 });
-home();
 </script>
+<script src="saat-dersler.js"></script>
 </body>
 </html>

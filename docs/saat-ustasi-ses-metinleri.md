@@ -1,0 +1,433 @@
+# Saat Ustası — seslendirme metinleri
+
+Her satır ayrı bir kayıt. Dosya adı olarak satır numarasını ver (örn. `1-007.mp3`). Bir grubu bitirdikçe gönder; o gruptaki konuşmalar senin sesinle çalmaya başlar. Bir konuşmanın bütün cümleleri kayıtlı değilse o konuşmayı cihaz sesi okur.
+
+## 1. Ders anlatımları (önce bunlar): 78 kayıt
+
+- `1-001` Merhaba
+- `1-002` Bugün saatin iki kolunu tanıyacağız
+- `1-003` Bu kısa olan kolun adı akrep
+- `1-004` Akrep bize saati söyler
+- `1-005` Bu uzun olan kolun adı yelkovan
+- `1-006` Yelkovan bize dakikayı söyler
+- `1-007` İkisi birlikte çalışır
+- `1-008` Yelkovan hızlı döner, akrep yavaş yürür
+- `1-009` Bak
+- `1-010` Yelkovan bir tam tur dönünce akrep yalnızca bir sayı ilerliyor
+- `1-011` Sıra sende
+- `1-012` Akrebe, yani kısa kola dokun
+- `1-013` Şimdi yelkovana, yani uzun kola dokun
+- `1-014` Uzun yelkovan on iki sayısını gösteriyorsa saat tamdır
+- `1-015` O zaman kısa akrebe bakarız
+- `1-016` Akrep üçü gösteriyor
+- `1-017` Saat üç
+- `1-018` Akrep yediyi gösterince
+- `1-019` Saat yedi
+- `1-020` Saat beş
+- `1-021` Bunu saatte göster
+- `1-022` Saat dokuz
+- `1-023` Yelkovan yarım tur döndü ve altı sayısına geldi
+- `1-024` Buna buçuk deriz
+- `1-025` Akrebe dikkat
+- `1-026` Akrep iki ile üçün tam ortasında
+- `1-027` Akrep henüz üçe varmadı
+- `1-028` Bu yüzden saat iki buçuk
+- `1-029` Bir istisna var
+- `1-030` on iki buçuğa saat yarım deriz
+- `1-031` Saat dört buçuk
+- `1-032` Saat sekiz buçuk
+- `1-033` Kadranı dörde bölersek her parçaya çeyrek deriz
+- `1-034` Yelkovan üç sayısında
+- `1-035` çeyrek geçti
+- `1-036` Saat üçü çeyrek geçiyor
+- `1-037` Yelkovan sağ taraftayken geçiyor deriz ve geride kalan saati söyleriz
+- `1-038` Yelkovan dokuz sayısında
+- `1-039` tama bir çeyrek kaldı
+- `1-040` Saat dörde çeyrek var
+- `1-041` Yelkovan sol taraftayken var deriz ve gideceğimiz saati söyleriz
+- `1-042` Akrep dörde yaklaştı ama henüz varmadı
+- `1-043` Saat altıyı çeyrek geçiyor
+- `1-044` Saat sekize çeyrek var
+- `1-045` Kadrandaki her büyük sayı arasında beş dakika vardır
+- `1-046` Beşer beşer sayalım
+- `1-047` Beş
+- `1-048` Saat ikiyi beş geçiyor
+- `1-049` On
+- `1-050` Saat ikiyi on geçiyor
+- `1-051` Yirmi
+- `1-052` Saat ikiyi yirmi geçiyor
+- `1-053` Yelkovan sol tarafa geçince, tama kaç dakika kaldığını söyleriz
+- `1-054` Saat üçe yirmi var
+- `1-055` Saat üçe on var
+- `1-056` Akrep üçe çok yakın ama henüz varmadı
+- `1-057` Saat beşi on geçiyor
+- `1-058` Saat dokuza beş var
+- `1-059` Dijital saatte iki sayı görürüz
+- `1-060` Soldaki saati, sağdaki dakikayı gösterir
+- `1-061` Sıfır yedi nokta otuz
+- `1-062` saat yedi buçuk
+- `1-063` Bir günde yirmi dört saat vardır
+- `1-064` Akrep bir günde iki tur döner
+- `1-065` Öğleden sonra on ikinin üstüne sayarız
+- `1-066` Öğleden sonra saat bir, dijital saatte on üçtür
+- `1-067` Dijital saatte 04.15 yazıyor
+- `1-068` Aynı saati kollarla göster
+- `1-069` Dijital saatte 21.45 yazıyor
+- `1-070` Tebrikler
+- `1-071` Akrep ve yelkovan dersini bitirdin
+- `1-072` Tam saatler dersini bitirdin
+- `1-073` Buçuk dersini bitirdin
+- `1-074` Çeyrek geçiyor, çeyrek var dersini bitirdin
+- `1-075` Beşer beşer dakikalar dersini bitirdin
+- `1-076` Dijital saat dersini bitirdin
+- `1-077` Bütün dersleri bitirdin
+- `1-078` Sen bir saat ustasısın
+
+## 2. Kısa tepkiler ve sorular: 26 kayıt
+
+- `2-001` Saat kaç
+- `2-002` Parlayan kolun adı ne
+- `2-003` Bu saat dijital saatte nasıl yazılır
+- `2-004` Akrep
+- `2-005` Yelkovan
+- `2-006` Süper
+- `2-007` Harikasın
+- `2-008` Tam isabet
+- `2-009` Aferin
+- `2-010` Bildin
+- `2-011` Harika
+- `2-012` Doğru
+- `2-013` Doğrusu
+- `2-014` Bir hakkın daha var
+- `2-015` Evet
+- `2-016` Bu akrep, saati gösterir
+- `2-017` Bu yelkovan, dakikayı gösterir
+- `2-018` O uzun kol, yelkovan
+- `2-019` Akrep kısa olan
+- `2-020` O kısa kol, akrep
+- `2-021` Yelkovan uzun olan
+- `2-022` Parlayan kol kısa
+- `2-023` Kısa kol akreptir
+- `2-024` Parlayan kol uzun
+- `2-025` Uzun kol yelkovandır
+- `2-026` Bir gününü saatlerle anlattın
+
+## 3. Saat cümleleri: 127 kayıt
+
+- `3-001` Saat bir
+- `3-002` Saat bir buçuk
+- `3-003` Saat biri çeyrek geçiyor
+- `3-004` Saat ikiye çeyrek var
+- `3-005` Saat biri beş geçiyor
+- `3-006` Saat biri on geçiyor
+- `3-007` Saat biri yirmi geçiyor
+- `3-008` Saat biri yirmi beş geçiyor
+- `3-009` Saat ikiye yirmi beş var
+- `3-010` Saat ikiye yirmi var
+- `3-011` Saat ikiye on var
+- `3-012` Saat ikiye beş var
+- `3-013` Saat iki
+- `3-014` Saat iki buçuk
+- `3-015` Saat ikiyi çeyrek geçiyor
+- `3-016` Saat üçe çeyrek var
+- `3-017` Saat ikiyi yirmi beş geçiyor
+- `3-018` Saat üçe yirmi beş var
+- `3-019` Saat üçe beş var
+- `3-020` Saat üç buçuk
+- `3-021` Saat üçü beş geçiyor
+- `3-022` Saat üçü on geçiyor
+- `3-023` Saat üçü yirmi geçiyor
+- `3-024` Saat üçü yirmi beş geçiyor
+- `3-025` Saat dörde yirmi beş var
+- `3-026` Saat dörde yirmi var
+- `3-027` Saat dörde on var
+- `3-028` Saat dörde beş var
+- `3-029` Saat dört
+- `3-030` Saat dördü çeyrek geçiyor
+- `3-031` Saat beşe çeyrek var
+- `3-032` Saat dördü beş geçiyor
+- `3-033` Saat dördü on geçiyor
+- `3-034` Saat dördü yirmi geçiyor
+- `3-035` Saat dördü yirmi beş geçiyor
+- `3-036` Saat beşe yirmi beş var
+- `3-037` Saat beşe yirmi var
+- `3-038` Saat beşe on var
+- `3-039` Saat beşe beş var
+- `3-040` Saat beş buçuk
+- `3-041` Saat beşi çeyrek geçiyor
+- `3-042` Saat altıya çeyrek var
+- `3-043` Saat beşi beş geçiyor
+- `3-044` Saat beşi yirmi geçiyor
+- `3-045` Saat beşi yirmi beş geçiyor
+- `3-046` Saat altıya yirmi beş var
+- `3-047` Saat altıya yirmi var
+- `3-048` Saat altıya on var
+- `3-049` Saat altıya beş var
+- `3-050` Saat altı
+- `3-051` Saat altı buçuk
+- `3-052` Saat yediye çeyrek var
+- `3-053` Saat altıyı beş geçiyor
+- `3-054` Saat altıyı on geçiyor
+- `3-055` Saat altıyı yirmi geçiyor
+- `3-056` Saat altıyı yirmi beş geçiyor
+- `3-057` Saat yediye yirmi beş var
+- `3-058` Saat yediye yirmi var
+- `3-059` Saat yediye on var
+- `3-060` Saat yediye beş var
+- `3-061` Saat yedi buçuk
+- `3-062` Saat yediyi çeyrek geçiyor
+- `3-063` Saat yediyi beş geçiyor
+- `3-064` Saat yediyi on geçiyor
+- `3-065` Saat yediyi yirmi geçiyor
+- `3-066` Saat yediyi yirmi beş geçiyor
+- `3-067` Saat sekize yirmi beş var
+- `3-068` Saat sekize yirmi var
+- `3-069` Saat sekize on var
+- `3-070` Saat sekize beş var
+- `3-071` Saat sekiz
+- `3-072` Saat sekizi çeyrek geçiyor
+- `3-073` Saat dokuza çeyrek var
+- `3-074` Saat sekizi beş geçiyor
+- `3-075` Saat sekizi on geçiyor
+- `3-076` Saat sekizi yirmi geçiyor
+- `3-077` Saat sekizi yirmi beş geçiyor
+- `3-078` Saat dokuza yirmi beş var
+- `3-079` Saat dokuza yirmi var
+- `3-080` Saat dokuza on var
+- `3-081` Saat dokuz buçuk
+- `3-082` Saat dokuzu çeyrek geçiyor
+- `3-083` Saat ona çeyrek var
+- `3-084` Saat dokuzu beş geçiyor
+- `3-085` Saat dokuzu on geçiyor
+- `3-086` Saat dokuzu yirmi geçiyor
+- `3-087` Saat dokuzu yirmi beş geçiyor
+- `3-088` Saat ona yirmi beş var
+- `3-089` Saat ona yirmi var
+- `3-090` Saat ona on var
+- `3-091` Saat ona beş var
+- `3-092` Saat on
+- `3-093` Saat on buçuk
+- `3-094` Saat onu çeyrek geçiyor
+- `3-095` Saat on bire çeyrek var
+- `3-096` Saat onu beş geçiyor
+- `3-097` Saat onu on geçiyor
+- `3-098` Saat onu yirmi geçiyor
+- `3-099` Saat onu yirmi beş geçiyor
+- `3-100` Saat on bire yirmi beş var
+- `3-101` Saat on bire yirmi var
+- `3-102` Saat on bire on var
+- `3-103` Saat on bire beş var
+- `3-104` Saat on bir
+- `3-105` Saat on bir buçuk
+- `3-106` Saat on biri çeyrek geçiyor
+- `3-107` Saat on ikiye çeyrek var
+- `3-108` Saat on biri beş geçiyor
+- `3-109` Saat on biri on geçiyor
+- `3-110` Saat on biri yirmi geçiyor
+- `3-111` Saat on biri yirmi beş geçiyor
+- `3-112` Saat on ikiye yirmi beş var
+- `3-113` Saat on ikiye yirmi var
+- `3-114` Saat on ikiye on var
+- `3-115` Saat on ikiye beş var
+- `3-116` Saat on iki
+- `3-117` Saat yarım
+- `3-118` Saat on ikiyi çeyrek geçiyor
+- `3-119` Saat bire çeyrek var
+- `3-120` Saat on ikiyi beş geçiyor
+- `3-121` Saat on ikiyi on geçiyor
+- `3-122` Saat on ikiyi yirmi geçiyor
+- `3-123` Saat on ikiyi yirmi beş geçiyor
+- `3-124` Saat bire yirmi beş var
+- `3-125` Saat bire yirmi var
+- `3-126` Saat bire on var
+- `3-127` Saat bire beş var
+
+## 4. Günüm etkinliği: 14 kayıt
+
+- `4-001` Bu saatte uyanırım
+- `4-002` Saati göster
+- `4-003` Çok güzel
+- `4-004` Dijital saatte 07.00
+- `4-005` Bu saatte kahvaltı yaparım
+- `4-006` Dijital saatte 07.30
+- `4-007` Bu saatte okula giderim
+- `4-008` Dijital saatte 08.45
+- `4-009` Bu saatte öğle yemeği yerim
+- `4-010` Dijital saatte 12.00
+- `4-011` Bu saatte oyun oynarım
+- `4-012` Dijital saatte 16.15
+- `4-013` Bu saatte uyurum
+- `4-014` Dijital saatte 21.30
+
+## 5. "Göster" soruları: 1 kayıt
+
+- `5-001` Göster
+
+## 6. Hata açıklamaları (en uzun grup, en son): 166 kayıt
+
+- `6-001` Uzun yelkovan 12 sayısında
+- `6-002` tam saat
+- `6-003` Kısa akrep 1 sayısında
+- `6-004` Akrep doğru yerde
+- `6-005` Yelkovanı on iki sayısına getir
+- `6-006` Yelkovana tekrar bak
+- `6-007` O on iki sayısında
+- `6-008` Yelkovan doğru
+- `6-009` Akrep bir sayısını göstermeli
+- `6-010` Önce uzun yelkovana bak
+- `6-011` on iki sayısında olmalı
+- `6-012` Sonra kısa akrebe bak
+- `6-013` Akrep ile yelkovanı karıştırdın
+- `6-014` Kısa olan akrep saati, uzun olan yelkovan dakikayı gösterir
+- `6-015` Yelkovan 6 sayısında
+- `6-016` buçuk
+- `6-017` Akrep 1 ile 2 arasında, tam ortada
+- `6-018` Yelkovanı altı sayısına getir
+- `6-019` O altı sayısında
+- `6-020` altı sayısında olmalı
+- `6-021` Akrep bir ile iki arasında olmalı
+- `6-022` Yelkovan 3 sayısında
+- `6-023` çeyrek geçiyor
+- `6-024` Akrep 1 sayısını geçti, 1 söylenir
+- `6-025` Yelkovanı üç sayısına getir
+- `6-026` O üç sayısında
+- `6-027` Geçiyor ile var karıştı
+- `6-028` Yelkovan sağ taraftaysa geçiyor deriz
+- `6-029` üç sayısında olmalı
+- `6-030` Yelkovan 9 sayısında
+- `6-031` çeyrek var
+- `6-032` Akrep 2 sayısına henüz gelmedi, 2 söylenir
+- `6-033` Yelkovanı dokuz sayısına getir
+- `6-034` O dokuz sayısında
+- `6-035` Yelkovan sol taraftaysa var deriz
+- `6-036` dokuz sayısında olmalı
+- `6-037` Akrep iki sayısına yaklaştı ama henüz varmadı
+- `6-038` Bu yüzden saat hâlâ bir ile iki arasında
+- `6-039` Yelkovan 1 sayısında
+- `6-040` 5 dakika geçiyor
+- `6-041` Yelkovanı bir sayısına getir
+- `6-042` O bir sayısında
+- `6-043` bir sayısında olmalı
+- `6-044` Yelkovan 2 sayısında
+- `6-045` 10 dakika geçiyor
+- `6-046` Yelkovanı iki sayısına getir
+- `6-047` O iki sayısında
+- `6-048` iki sayısında olmalı
+- `6-049` Yelkovan 4 sayısında
+- `6-050` 20 dakika geçiyor
+- `6-051` Yelkovanı dört sayısına getir
+- `6-052` O dört sayısında
+- `6-053` dört sayısında olmalı
+- `6-054` Yelkovan 5 sayısında
+- `6-055` 25 dakika geçiyor
+- `6-056` Yelkovanı beş sayısına getir
+- `6-057` O beş sayısında
+- `6-058` beş sayısında olmalı
+- `6-059` Yelkovan 7 sayısında
+- `6-060` 25 dakika var
+- `6-061` Yelkovanı yedi sayısına getir
+- `6-062` O yedi sayısında
+- `6-063` yedi sayısında olmalı
+- `6-064` Yelkovan 8 sayısında
+- `6-065` 20 dakika var
+- `6-066` Yelkovanı sekiz sayısına getir
+- `6-067` O sekiz sayısında
+- `6-068` sekiz sayısında olmalı
+- `6-069` Yelkovan 10 sayısında
+- `6-070` 10 dakika var
+- `6-071` Yelkovanı on sayısına getir
+- `6-072` O on sayısında
+- `6-073` on sayısında olmalı
+- `6-074` Yelkovan 11 sayısında
+- `6-075` 5 dakika var
+- `6-076` Yelkovanı on bir sayısına getir
+- `6-077` O on bir sayısında
+- `6-078` on bir sayısında olmalı
+- `6-079` Kısa akrep 2 sayısında
+- `6-080` Akrep iki sayısını göstermeli
+- `6-081` Akrep 2 ile 3 arasında, tam ortada
+- `6-082` Akrep iki ile üç arasında olmalı
+- `6-083` Akrep 2 sayısını geçti, 2 söylenir
+- `6-084` Akrep 3 sayısına henüz gelmedi, 3 söylenir
+- `6-085` Akrep üç sayısına yaklaştı ama henüz varmadı
+- `6-086` Bu yüzden saat hâlâ iki ile üç arasında
+- `6-087` Kısa akrep 3 sayısında
+- `6-088` Akrep üç sayısını göstermeli
+- `6-089` Akrep 3 ile 4 arasında, tam ortada
+- `6-090` Akrep üç ile dört arasında olmalı
+- `6-091` Akrep 3 sayısını geçti, 3 söylenir
+- `6-092` Akrep 4 sayısına henüz gelmedi, 4 söylenir
+- `6-093` Akrep dört sayısına yaklaştı ama henüz varmadı
+- `6-094` Bu yüzden saat hâlâ üç ile dört arasında
+- `6-095` Kısa akrep 4 sayısında
+- `6-096` Akrep dört sayısını göstermeli
+- `6-097` Akrep 4 ile 5 arasında, tam ortada
+- `6-098` Akrep dört ile beş arasında olmalı
+- `6-099` Akrep 4 sayısını geçti, 4 söylenir
+- `6-100` Akrep 5 sayısına henüz gelmedi, 5 söylenir
+- `6-101` Akrep beş sayısına yaklaştı ama henüz varmadı
+- `6-102` Bu yüzden saat hâlâ dört ile beş arasında
+- `6-103` Kısa akrep 5 sayısında
+- `6-104` Akrep beş sayısını göstermeli
+- `6-105` Akrep 5 ile 6 arasında, tam ortada
+- `6-106` Akrep beş ile altı arasında olmalı
+- `6-107` Akrep 5 sayısını geçti, 5 söylenir
+- `6-108` Akrep 6 sayısına henüz gelmedi, 6 söylenir
+- `6-109` Akrep altı sayısına yaklaştı ama henüz varmadı
+- `6-110` Bu yüzden saat hâlâ beş ile altı arasında
+- `6-111` Kısa akrep 6 sayısında
+- `6-112` Akrep altı sayısını göstermeli
+- `6-113` Akrep 6 ile 7 arasında, tam ortada
+- `6-114` Akrep altı ile yedi arasında olmalı
+- `6-115` Akrep 6 sayısını geçti, 6 söylenir
+- `6-116` Akrep 7 sayısına henüz gelmedi, 7 söylenir
+- `6-117` Akrep yedi sayısına yaklaştı ama henüz varmadı
+- `6-118` Bu yüzden saat hâlâ altı ile yedi arasında
+- `6-119` Kısa akrep 7 sayısında
+- `6-120` Akrep yedi sayısını göstermeli
+- `6-121` Akrep 7 ile 8 arasında, tam ortada
+- `6-122` Akrep yedi ile sekiz arasında olmalı
+- `6-123` Akrep 7 sayısını geçti, 7 söylenir
+- `6-124` Akrep 8 sayısına henüz gelmedi, 8 söylenir
+- `6-125` Akrep sekiz sayısına yaklaştı ama henüz varmadı
+- `6-126` Bu yüzden saat hâlâ yedi ile sekiz arasında
+- `6-127` Kısa akrep 8 sayısında
+- `6-128` Akrep sekiz sayısını göstermeli
+- `6-129` Akrep 8 ile 9 arasında, tam ortada
+- `6-130` Akrep sekiz ile dokuz arasında olmalı
+- `6-131` Akrep 8 sayısını geçti, 8 söylenir
+- `6-132` Akrep 9 sayısına henüz gelmedi, 9 söylenir
+- `6-133` Akrep dokuz sayısına yaklaştı ama henüz varmadı
+- `6-134` Bu yüzden saat hâlâ sekiz ile dokuz arasında
+- `6-135` Kısa akrep 9 sayısında
+- `6-136` Akrep dokuz sayısını göstermeli
+- `6-137` Akrep 9 ile 10 arasında, tam ortada
+- `6-138` Akrep dokuz ile on arasında olmalı
+- `6-139` Akrep 9 sayısını geçti, 9 söylenir
+- `6-140` Akrep 10 sayısına henüz gelmedi, 10 söylenir
+- `6-141` Akrep on sayısına yaklaştı ama henüz varmadı
+- `6-142` Bu yüzden saat hâlâ dokuz ile on arasında
+- `6-143` Kısa akrep 10 sayısında
+- `6-144` Akrep on sayısını göstermeli
+- `6-145` Akrep 10 ile 11 arasında, tam ortada
+- `6-146` Akrep on ile on bir arasında olmalı
+- `6-147` Akrep 10 sayısını geçti, 10 söylenir
+- `6-148` Akrep 11 sayısına henüz gelmedi, 11 söylenir
+- `6-149` Akrep on bir sayısına yaklaştı ama henüz varmadı
+- `6-150` Bu yüzden saat hâlâ on ile on bir arasında
+- `6-151` Kısa akrep 11 sayısında
+- `6-152` Akrep on bir sayısını göstermeli
+- `6-153` Akrep 11 ile 12 arasında, tam ortada
+- `6-154` Akrep on bir ile on iki arasında olmalı
+- `6-155` Akrep 11 sayısını geçti, 11 söylenir
+- `6-156` Akrep 12 sayısına henüz gelmedi, 12 söylenir
+- `6-157` Akrep on iki sayısına yaklaştı ama henüz varmadı
+- `6-158` Bu yüzden saat hâlâ on bir ile on iki arasında
+- `6-159` Kısa akrep 12 sayısında
+- `6-160` Akrep on iki sayısını göstermeli
+- `6-161` Akrep 12 ile 1 arasında, tam ortada
+- `6-162` Akrep on iki ile bir arasında olmalı
+- `6-163` Akrep 12 sayısını geçti, 12 söylenir
+- `6-164` Akrep 1 sayısına henüz gelmedi, 1 söylenir
+- `6-165` Akrep bir sayısına yaklaştı ama henüz varmadı
+- `6-166` Bu yüzden saat hâlâ on iki ile bir arasında
