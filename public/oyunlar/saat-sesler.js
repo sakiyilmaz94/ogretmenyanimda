@@ -410,5 +410,6 @@ const SES_KAYIT = {
 "Saat on bire yirmi beş var": "ses/3-100.m4a",
 "Saat yarım": "ses/3-117.m4a",
 "tam saat": "ses/6-002.m4a",
-"O on sayısında": "ses/6-072.m4a"
+"O on sayısında": "ses/6-072.m4a",
+"Saat on ikiye yirmi beş var": "ses/3-112.m4a"
 };
