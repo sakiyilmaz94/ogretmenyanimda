@@ -400,5 +400,15 @@ const SES_KAYIT = {
 "Akrep 12 sayısını geçti, 12 söylenir": "ses/6-163.m4a",
 "Akrep 1 sayısına henüz gelmedi, 1 söylenir": "ses/6-164.m4a",
 "Akrep bir sayısına yaklaştı ama henüz varmadı": "ses/6-165.m4a",
-"Bu yüzden saat hâlâ on iki ile bir arasında": "ses/6-166.m4a"
+"Bu yüzden saat hâlâ on iki ile bir arasında": "ses/6-166.m4a",
+"Akrep yediyi gösterince": "ses/1-018.m4a",
+"Saat kaç": "ses/2-001.m4a",
+"Saat bir": "ses/3-001.m4a",
+"Saat altıyı beş geçiyor": "ses/3-053.m4a",
+"Saat sekizi çeyrek geçiyor": "ses/3-072.m4a",
+"Saat dokuza on var": "ses/3-080.m4a",
+"Saat on bire yirmi beş var": "ses/3-100.m4a",
+"Saat yarım": "ses/3-117.m4a",
+"tam saat": "ses/6-002.m4a",
+"O on sayısında": "ses/6-072.m4a"
 };
