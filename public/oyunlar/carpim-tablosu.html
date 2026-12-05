@@ -461,7 +461,7 @@
       if (state.wrongByTable[k] > worstCount){ worstCount = state.wrongByTable[k]; worstTable = k; }
     });
     var insight = worstTable
-      ? ('En çok ' + worstTable + '\'li tabloda zorlandın. Birkaç dakika ona ayırman işe yarayacaktır.')
+      ? ('En çok ' + worstTable + '\'' + ({3:'lü', 4:'lü', 6:'lı', 9:'lu', 10:'lu'}[worstTable] || 'li') + ' tabloda zorlandın.Birkaç dakika ona ayırman işe yarayacaktır.')
       : 'Hiçbir tabloda zorlanmadın, tebrikler!';
     document.getElementById('insightBox').textContent = insight;
 
